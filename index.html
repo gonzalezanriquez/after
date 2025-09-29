@@ -3,17 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Afterglow - Obra Teatral</title>
+  <title>Afterglow - La obra mas polemica del Off-Broadway</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+   <!-- Open Graph para vista previa de enlace -->
+  <meta property="og:title" content="Afterglow - Obra Teatral">
+  <meta property="og:description" content="Afterglow, un éxito Off-Broadway llega a Buenos Aires. Una obra provocadora e intensa.">
+  <meta property="og:image" content="https://www.hagamosequipo.com.ar/img/afterglow.jpg">
+  <meta property="og:url" content="https://www.hagamosequipo.com.ar/">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Afterglow - Obra Teatral">
+  <meta name="twitter:description" content="Afterglow, un éxito Off-Broadway llega a Buenos Aires.">
+  <meta name="twitter:image" content="https://www.hagamosequipo.com.ar/img/afterglow.jpg">
+
   <style>
-    body {
-      font-family: 'Montserrat', sans-serif;
-    }
+    body { font-family: 'Montserrat', sans-serif; }
   </style>
 </head>
 <body class="bg-gradient-to-b from-black to-[#1A0033] text-white">
-
 
 <!-- NAVBAR -->
 <nav id="navbar" class="fixed top-0 w-full z-10 bg-[#8B0000]">
@@ -24,49 +34,71 @@
   </div>
 </nav>
 
-
-<!-- VIDEO LOCAL -->
+<!-- VIDEO LOCAL (botón fijo en esquina inferior derecha del VIDEO) -->
 <div class="pt-16 px-4">
-  <video 
-    class="w-full max-w-screen-xl mx-auto rounded-lg shadow-lg"
-    src="video/after.mp4"
-    autoplay
-    muted
-    playsinline
-    loop
-    poster="img/afterlogo.png"
-  >
-    Tu navegador no admite la reproducción de videos HTML5.
-  </video>
+  <!-- wrapper del ancho del video -->
+  <div class="relative w-full max-w-screen-xl mx-auto">
+    <video
+      id="heroVideo"
+      class="w-full rounded-lg shadow-lg"
+      src="img/AfterglowWeb.mp4"
+      autoplay
+      muted
+      playsinline
+      loop
+      poster="img/aftervideo.png">
+      Tu navegador no admite la reproducción de videos HTML5.
+    </video>
+
+    <!-- Botón de audio -->
+    <button
+      id="soundToggle"
+      aria-label="Alternar sonido"
+      title="Alternar sonido"
+      class="absolute bottom-3 right-3 md:bottom-4 md:right-4 rounded-full bg-black/60 hover:bg-black/80 text-white
+             p-2 md:p-3 text-2xl md:text-3xl leading-none shadow-lg transition">
+      🔇
+    </button>
+  </div>
 </div>
 
+<script>
+  const video = document.getElementById("heroVideo");
+  const toggle = document.getElementById("soundToggle");
+
+  // arranca muteado
+  video.muted = true;
+
+  toggle.addEventListener("click", () => {
+    video.muted = !video.muted;
+    toggle.textContent = video.muted ? "🔇" : "🔊";
+  });
+</script>
 
 <!-- LOGO CENTRAL -->
 <div class="flex justify-center my-8 px-4">
-  <img src="img/afterlogo.png" alt="Afterglow" 
+  <img src="img/afterlogo.png" alt="Afterglow"
        class="h-48 sm:h-56 md:h-64 max-w-full object-contain">
 </div>
 <div class="flex justify-center mb-10 px-4">
-<a href="https://www.plateanet.com/obra/27972?obra=AFTERGLOW.&paso=inicio" target="_blank"
-   class="text-white border border-white text-sm uppercase rounded-md px-6 py-2 hover:bg-white hover:text-black transition">
-  Sacar entradas
-</a>
+  <a href="https://www.plateanet.com/obra/27972?obra=AFTERGLOW.&paso=inicio" target="_blank"
+     class="text-white border border-white text-sm uppercase rounded-md px-6 py-2 hover:bg-white hover:text-black transition">
+    Sacar entradas
+  </a>
 </div>
-
 
 <!-- SINOPSIS -->
 <section class="text-center space-y-6 mb-12 px-4 max-w-3xl mx-auto">
   <h2 class="text-2xl font-bold mb-4">Sinopsis</h2>
   <p class="text-gray-200 text-base leading-relaxed">
-    Afterglow, escrita por el norteamericano S. Asher Gelman, se considera uno de los grandes triunfos 
-    del Off-Broadway en Nueva York como el espectáculo de mayor duración en la historia del Davenport Theatre. 
-    La obra nos sumerge en la intimidad de un matrimonio gay a punto de convertirse en padres, quienes llevan 
-    una relación abierta. Provocadora, polémica, que no sólo moviliza por sus comentados desnudos, sino también 
-    por su historia. Los personajes desarrollan una historia de a tres en la que el espectador se convierte en 
+    Afterglow, escrita por el norteamericano S. Asher Gelman, se considera uno de los grandes triunfos
+    del Off-Broadway en Nueva York como el espectáculo de mayor duración en la historia del Davenport Theatre.
+    La obra nos sumerge en la intimidad de un matrimonio gay a punto de convertirse en padres, quienes llevan
+    una relación abierta. Provocadora, polémica, que no sólo moviliza por sus comentados desnudos, sino también
+    por su historia. Los personajes desarrollan una historia de a tres en la que el espectador se convierte en
     un voyeur que entrará desde la platea en sus intimidades.
   </p>
 </section>
-
 
 <!-- ELENCO -->
 <section class="text-center space-y-6 mb-12 px-4">
@@ -74,11 +106,11 @@
 
   <div>
     <p class="text-lg font-semibold">David Scansetti</p>
-    <p class="text-sm text-gray-300">Darius</p>
+    <p class="text-sm text-gray-300">Josh</p>
   </div>
   <div>
     <p class="text-lg font-semibold">Axel Novoa</p>
-    <p class="text-sm text-gray-300">Josh</p>
+    <p class="text-sm text-gray-300">Darius</p>
   </div>
   <div>
     <p class="text-lg font-semibold">Federico Sorrentino</p>
@@ -86,14 +118,13 @@
   </div>
   <div>
     <p class="text-lg font-semibold">Fernando Cuellar</p>
-    <p class="text-sm text-gray-300">Swing</p>
+    <p class="text-sm text-gray-300">Josh</p>
   </div>
   <div>
     <p class="text-lg font-semibold">Leonel Garcia</p>
-    <p class="text-sm text-gray-300">Swing</p>
+    <p class="text-sm text-gray-300">Alex</p>
   </div>
 </section>
-
 
 <!-- EQUIPO -->
 <section class="text-center space-y-6 mb-12 px-4">
@@ -117,31 +148,29 @@
   </div>
 </section>
 
-
 <!-- 5 FOTOS HORIZONTALES -->
 <section class="px-4 sm:px-8 md:px-16 lg:px-32 mb-16">
   <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
-    <img src="img/actor1.png" alt="Foto 1" class="w-full h-48 object-cover rounded-lg shadow-lg">
-    <img src="img/actor2.png" alt="Foto 2" class="w-full h-48 object-cover rounded-lg shadow-lg">
-    <img src="img/actor3.png" alt="Foto 3" class="w-full h-48 object-cover rounded-lg shadow-lg">
-    <img src="img/actor4.png" alt="Foto 4" class="w-full h-48 object-cover rounded-lg shadow-lg">
-    <img src="img/actor5.jpg" alt="Foto 5" class="w-full h-48 object-cover rounded-lg shadow-lg">
+    <img src="img/actor1.png" alt="Foto 1" class="w-full h-48 md:h-64 lg:h-80 object-cover object-top rounded-lg shadow-lg">
+    <img src="img/actor2.png" alt="Foto 2" class="w-full h-48 md:h-64 lg:h-80 object-cover object-top rounded-lg shadow-lg">
+    <img src="img/actor3.png" alt="Foto 3" class="w-full h-48 md:h-64 lg:h-80 object-cover object-top rounded-lg shadow-lg">
+    <img src="img/actor4.png" alt="Foto 4" class="w-full h-48 md:h-64 lg:h-80 object-cover object-top rounded-lg shadow-lg">
+    <img src="img/actor5.jpg" alt="Foto 5" class="w-full h-48 md:h-64 lg:h-80 object-cover object-top rounded-lg shadow-lg">
   </div>
 </section>
-
 
 <!-- GALERÍA -->
 <section class="px-4 sm:px-8 md:px-16 lg:px-32 mb-16">
+  <h2 class="text-2xl text-center font-bold mb-4">Temporadas Anteriores</h2>
   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-    <img src="img/after1.jpg" class="gallery-img object-cover object-center w-full h-40 rounded-lg cursor-pointer" alt="gallery-photo" />
-    <img src="img/after2.jpg" class="gallery-img object-cover object-center w-full h-40 rounded-lg cursor-pointer" alt="gallery-photo" />
-    <img src="img/after3.jpg" class="gallery-img object-cover object-center w-full h-40 rounded-lg cursor-pointer" alt="gallery-photo" />
-    <img src="img/after4.jpg" class="gallery-img object-cover object-center w-full h-40 rounded-lg cursor-pointer" alt="gallery-photo" />
-    <img src="img/after5.jpg" class="gallery-img object-cover object-center w-full h-40 rounded-lg cursor-pointer" alt="gallery-photo" />
-    <img src="img/after6.jpg" class="gallery-img object-cover object-center w-full h-40 rounded-lg cursor-pointer" alt="gallery-photo" />
+    <img src="img/after1.jpg" class="gallery-img w-full h-40 md:h-56 lg:h-72 object-cover object-top rounded-lg cursor-pointer" alt="gallery-photo" />
+    <img src="img/after2.jpg" class="gallery-img w-full h-40 md:h-56 lg:h-72 object-cover object-top rounded-lg cursor-pointer" alt="gallery-photo" />
+    <img src="img/after3.jpg" class="gallery-img w-full h-40 md:h-56 lg:h-72 object-cover object-top rounded-lg cursor-pointer" alt="gallery-photo" />
+    <img src="img/after4.jpg" class="gallery-img w-full h-40 md:h-56 lg:h-72 object-cover object-top rounded-lg cursor-pointer" alt="gallery-photo" />
+    <img src="img/after5.jpg" class="gallery-img w-full h-40 md:h-56 lg:h-72 object-cover object-top rounded-lg cursor-pointer" alt="gallery-photo" />
+    <img src="img/after6.jpg" class="gallery-img w-full h-40 md:h-56 lg:h-72 object-cover object-top rounded-lg cursor-pointer" alt="gallery-photo" />
   </div>
 </section>
-
 
 <!-- MODAL -->
 <div id="modal" class="fixed inset-0 bg-black bg-opacity-90 hidden justify-center items-center z-50">
@@ -149,19 +178,19 @@
   <img id="modalImage" src="" class="max-w-[90%] max-h-[90%] rounded-lg shadow-lg" alt="Imagen ampliada" />
 </div>
 
-
 <!-- LOGOS DE PLATEANET Y TEATRO -->
-<footer class="flex flex-wrap justify-center items-center gap-12 px-4 pb-10">
-  <a href="https://www.plateanet.com/" target="_blank">
-    <img src="img/plateanet.png" alt="Plateanet" 
-         class="h-20 sm:h-24 md:h-32 max-w-full object-contain">
-  </a>
-  <a href="https://www.instagram.com/teatroejemplo/" target="_blank">
-    <img src="img/teatrocastor.png" alt="Teatro Castor" 
-         class="h-20 sm:h-24 md:h-32 max-w-full object-contain">
-  </a>
+<footer class="w-full bg-[#1A0033] py-12">
+  <div class="mx-auto max-w-screen-lg flex flex-nowrap items-center justify-center gap-12">
+    <!-- Plateanet -->
+    <a href="https://www.plateanet.com/" target="_blank" class="inline-flex items-center">
+      <img src="img/plateanet.png" alt="Plateanet" class="h-[36px] sm:h-[40px] md:h-[44px] object-contain" />
+    </a>
+    <!-- Teatro Buenos Aires -->
+    <a href="https://www.instagram.com/teatroejemplo/" target="_blank" class="inline-flex items-center">
+      <img src="img/teatrobuenosaires.png" alt="Teatro Buenos Aires" class="h-[36px] sm:h-[40px] md:h-[44px] object-contain" />
+    </a>
+  </div>
 </footer>
-
 
 <!-- SCRIPT -->
 <script>
